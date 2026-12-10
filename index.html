@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252628">
+  <title>КАДР — камерный кинотеатр</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#booking">К выбору мест</a>
+  <header class="topbar" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="КАДР, главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>КАДР<span class="brand-dot">.</span></a>
+      <span class="brand-caption">Камерный<br>кинотеатр</span>
+      <nav aria-label="Основная навигация"><a href="#booking" class="nav-active">Сеансы и места</a><a href="#tickets">Мои брони <span id="ticket-count" class="count">0</span></a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro"><div><p class="eyebrow"><span class="dot"></span> КИНО НА БОЛЬШОМ ЭКРАНЕ</p><h1>Ваш вечер в кино<span class="accent">.</span></h1></div><p class="intro-note">Выберите сеанс и любимое место в зале.<br>Всё остальное — за кино.</p></div>
+    <section class="movie" aria-labelledby="movie-title">
+      <div class="poster" role="img" aria-label="Иллюстрация к вымышленному фильму Тихая орбита: планета и звёзды"></div>
+      <div class="movie-info"><p class="eyebrow">В РЕПЕРТУАРЕ <span class="small-divider"></span> 12+</p><h2 id="movie-title">Тихая орбита</h2><p class="muted">Фантастика · Драма · 1 ч 48 мин</p><p class="movie-description">На краю далёкой галактики один сигнал меняет всё. История о расстоянии, времени и том, что связывает людей.</p><span class="format">2D · Зал 01</span></div>
+      <div class="sessions"><p class="eyebrow">01 / ВЫБЕРИТЕ СЕАНС</p><div id="sessions" class="session-options" role="group" aria-label="Сеансы"></div><p class="muted session-note">Занятость мест зависит от сеанса.</p></div>
+    </section>
+    <section id="booking" class="booking-section" aria-labelledby="booking-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / ВЫБЕРИТЕ МЕСТА</p><h2 id="booking-title">Места в зале</h2></div><span class="hall-tag">ЗАЛ 01 <span class="small-divider"></span> 24 МЕСТА</span></div>
+      <div class="booking-grid">
+        <section class="panel hall" aria-label="Схема зала и фильтры">
+          <div class="filters"><label>Категория<select id="zone"><option value="all">Все категории</option><option value="standard">Стандарт</option><option value="comfort">Комфорт</option><option value="premium">Премиум</option></select></label><label>Цена за место<select id="price"><option value="all">Любая цена</option><option value="350">До 350 ₽</option><option value="450">До 450 ₽</option><option value="550">До 550 ₽</option></select></label><button class="text-button reset-filter" id="reset-filters" type="button">Сбросить</button></div>
+          <div class="hall-body"><div class="screen" aria-hidden="true"><div></div><span>ЭКРАН</span></div><div id="seat-map" class="seat-map" aria-label="План зала: четыре ряда по шесть мест"></div><p id="no-results" class="empty-result" hidden>Нет мест по этим фильтрам. Попробуйте изменить условия.</p><div class="legend" aria-label="Обозначения"><span><i class="legend-seat">1</i> Свободно</span><span><i class="legend-seat selected">✓</i> Выбрано</span><span><i class="legend-seat occupied">×</i> Занято</span><span><i class="legend-seat filtered">–</i> Вне фильтра</span></div></div>
+          <div class="hall-footer"><span id="availability" aria-live="polite"></span><span>Нажмите на свободное место</span></div>
+        </section>
+        <aside class="panel order" aria-labelledby="order-title">
+          <div class="order-heading"><p class="eyebrow">03 / ПОДТВЕРЖДЕНИЕ</p><span class="order-icon" aria-hidden="true">↗</span></div><h2 id="order-title">Ваш билет</h2><p id="order-session" class="muted"></p>
+          <form id="booking-form" novalidate><div class="selection-header"><span>Выбранные места</span><span id="selected-count">0</span></div><div id="selection" class="selection" aria-label="Карточка выбранных мест"></div><div class="total"><span>Итого <small>Без дополнительных сборов</small></span><strong id="total" aria-live="polite">0 ₽</strong></div><p id="form-error" class="error" role="alert" hidden></p><button class="primary" type="button" id="confirm">Забронировать <span aria-hidden="true">↗</span></button><div id="booking-success" class="booking-success" role="status" hidden><strong>✓ Бронирование подтверждено</strong><p id="success-text"></p><a href="#tickets">Посмотреть билет в «Мои брони» ↓</a></div><p class="order-note">Оплата не требуется. Билет учебный.</p></form>
+        </aside>
+      </div>
+      <section class="panel list-panel" aria-labelledby="list-title"><div class="list-heading"><div><h3 id="list-title">Все места списком</h3><p class="muted">Те же места, цены и фильтры, что на схеме.</p></div><span id="list-count" class="hall-tag"></span></div><div id="seat-list" class="seat-list" aria-label="Список мест"></div></section>
+    </section>
+    <section id="tickets" class="tickets-section" aria-labelledby="tickets-title"><div class="section-heading"><div><p class="eyebrow">ВАШИ ПОСЕЩЕНИЯ</p><h2 id="tickets-title">Мои брони</h2></div><button id="reset-demo" type="button" class="text-button">Сбросить демо</button></div><div id="bookings-list" class="bookings-list"></div></section>
+    <p id="storage-warning" class="storage-warning" role="status" hidden></p>
+    <div id="announcement" role="status" aria-live="polite" class="toast" hidden></div>
+  </main>
+  <footer class="shell footer"><span>КАДР. / Учебный проект</span><span>Учебное демо: бронирования сохраняются только в этом браузере</span></footer>
+  <dialog id="ticket-dialog" class="ticket-dialog" aria-labelledby="ticket-dialog-title" aria-describedby="ticket-dialog-note">
+    <div class="ticket-dialog-top"><span class="ticket-brand">КАДР<span class="accent">.</span></span><button type="button" class="ticket-close" id="ticket-close-icon" aria-label="Закрыть билет">×</button></div>
+    <div class="ticket-confirm-heading"><span class="ticket-check" aria-hidden="true">✓</span><div><h2 id="ticket-dialog-title">Бронирование подтверждено!</h2><p class="muted ticket-id">Учебный билет · <span id="ticket-dialog-id"></span></p></div></div>
+    <div class="ticket-perforation" aria-hidden="true"></div>
+    <p class="eyebrow">ВАШ ВЕЧЕР В КИНО</p><h3 class="ticket-film">Тихая орбита</h3>
+    <dl class="ticket-details"><div><dt>Сеанс</dt><dd id="ticket-dialog-session"></dd></div><div><dt>Зал</dt><dd>01 · 2D</dd></div><div class="ticket-seats-detail"><dt>Ряды и места</dt><dd id="ticket-dialog-seats"></dd></div></dl>
+    <div class="ticket-perforation" aria-hidden="true"></div>
+    <div class="ticket-dialog-total"><span>Стоимость</span><strong id="ticket-dialog-total"></strong></div>
+    <p id="ticket-dialog-note" class="muted ticket-dialog-note"></p>
+    <button class="primary ticket-go" type="button" id="ticket-go" autofocus>Перейти к моим билетам <span aria-hidden="true">↗</span></button>
+    <button class="ticket-dismiss" id="ticket-close" type="button">Закрыть</button>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title"><form method="dialog"><p class="eyebrow">КАДР. / МОИ БРОНИ</p><h2 id="dialog-title"></h2><p id="dialog-message" class="muted"></p><div class="dialog-actions"><button type="button" value="no" class="secondary" autofocus>Оставить</button><button type="button" value="yes" class="primary">Подтвердить</button></div></form></dialog>
+  <script>
+    // ES-модули на сайте; обычный скрипт для локального открытия file://.
+    const entry = document.createElement('script');
+    if (location.protocol === 'file:') { entry.src = 'js/local.js'; }
+    else { entry.type = 'module'; entry.src = 'js/app.js'; }
+    entry.onerror = () => { const warning = document.getElementById('storage-warning'); warning.hidden = false; warning.textContent = 'Не удалось загрузить JavaScript. Проверьте, что архив полностью распакован.'; };
+    document.body.appendChild(entry);
+  </script>
+</body>
+</html>
